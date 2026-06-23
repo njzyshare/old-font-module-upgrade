@@ -1,0 +1,7 @@
+id=sample-font-module
+name=示例字体模块
+version=1.0
+versionCode=1
+author=示例作者
+description=这是一个旧版字体模块的样例，用于展示 old-font-module-upgrade 工具的输入格式。实际使用时请替换为你自己的模块。
+minMagisk=17000

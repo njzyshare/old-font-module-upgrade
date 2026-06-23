@@ -23,6 +23,7 @@ agent_created: true
 - `assets/templates/` — MFGA 基础设施（fonts.xml, customize.sh, search_dirs.sh, lang/, webroot/ 等）
 - `assets/fonts-ref.zip` — 参考字体包（中文100-700.ttf、英文en100-900.ttf、Roboto空壳18文件含斜体、RobotoFlex 等所有 fallback 依赖）
 - `scripts/extract_fonts.py` — 旧模块分析脚本
+- `samples/old-module/` — 旧模块样例（脱敏），含 fonts.xml、config.sh、module.prop 等配置参考
 
 ## 方案分支（先选再执行）
 
