@@ -38,7 +38,7 @@ agent_created: true
 | 资源 | 说明 |
 |---|---|
 | `assets/templates/` | MFGA 17.1.1 壳（fonts.xml 注释模板 / customize.sh / action.sh GMS屏蔽 / service.sh / uninstall.sh / lang / webroot / zygisk / bin 等） |
-| `assets/fonts-ref.zip` | **完整参照模具**：35 个字体 / 220 MB，壳里除中文字槽和 `en*.ttf` 之外的全部字体（Roboto、补字、Emoji、Unicode…）+ 6 个 `en*.ttf`。这是设计初衷该有的样子：能从旧字体模块拿的不放，其余全在 |\n| `assets/fonts-ref-core.zip` | 精简核心包：9 个字体 / 3.6 MB，只留 `build_fonts_xml.py` 真正读的名字与 `fvar`。**用于轻量 clone**；默认优先完整模具，完整模具缺失时自动降级到它。两者 A/B 校验均 PASS |
+| `assets/fonts-ref.zip` | **完整参照模具**：35 个字体 / 220 MB，壳里除中文字槽和 `en*.ttf` 之外的全部字体（Roboto、补字、Emoji、Unicode…）+ 6 个 `en*.ttf`。这是设计初衷该有的样子：能从旧字体模块拿的不放，其余全在。本地保留；新环境可从 [Release `fonts-ref-full.zip`](https://github.com/njzyshare/old-font-module-upgrade/releases/download/fonts-ref-full-20261215/fonts-ref-full.zip) 下载后改名放入 |\n| `assets/fonts-ref-core.zip` | 精简核心包：9 个字体 / 3.6 MB，只留 `build_fonts_xml.py` 真正读的名字与 `fvar`。**用于轻量 clone**；默认优先完整模具，完整模具缺失时自动降级到它。两者 A/B 校验均 PASS |
 | `scripts/extract_fonts.py` | 旧模块分析（真身检测：fvar 轴 / 字形数 / **cmap 拉丁命中** / 空壳 / 度量尺） |
 | `scripts/build_fonts_xml.py` | **按方案生成 fonts.xml + 硬性校验**（A/B 都走它，别手写） |
 | `samples/old-module/` | 旧模块样例（脱敏），含 fonts.xml / config.sh / module.prop 参考 |

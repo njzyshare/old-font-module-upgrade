@@ -47,7 +47,7 @@
 
 | 包 | 内容 | 分发方式 |
 |---|---|---|
-| `assets/fonts-ref.zip` | **完整参照模具**：35 个字体 / 220 MB。旧模块能拿到的（中文字槽、`en*.ttf`）不放，其余全在——Roboto、补字、Emoji、Unicode 全套 | 本地 + `_备查/`，**不进 git**（220 MB 太大） |
+| `assets/fonts-ref.zip` | **完整参照模具**：35 个字体 / 220 MB。旧模块能拿到的（中文字槽、`en*.ttf`）不放，其余全在——Roboto、补字、Emoji、Unicode 全套 | 本地 + `_备查/` + [Release 下载](https://github.com/njzyshare/old-font-module-upgrade/releases/download/fonts-ref-full-20261215/fonts-ref-full.zip)，**不进 git**（220 MB 太大） |
 | `assets/fonts-ref-core.zip` | **核心校验包**：9 个字体 / 3,818,863 B。只有校验器真正读的文件 | **随仓库分发**，clone 下来即可用 |
 
 `build_fonts_xml.py` 默认优先完整模具，缺失时自动降级到核心包；两者 A/B 校验均 PASS。
