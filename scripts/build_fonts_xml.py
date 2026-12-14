@@ -31,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 TPL = os.path.join(ROOT, 'assets', 'templates', 'fonts.xml')
 REF = os.path.join(ROOT, 'assets', 'fonts-ref.zip')
+CORE_REF = os.path.join(ROOT, 'assets', 'fonts-ref-core.zip')
 
 # 方案B 用到的 6 个 en*.ttf（参考包里实际存在的那些）
 SCHEME_B_FONTS = [
@@ -192,9 +193,12 @@ def main():
                     help='a=可变字体+axis（默认，同 MFGA 官方） b=真静态 en*.ttf')
     ap.add_argument('-o', '--output', required=True, help='输出路径')
     ap.add_argument('--template', default=TPL, help='模板 fonts.xml')
-    ap.add_argument('--fonts', default=REF, help='参考字体包 zip（用于校验文件是否存在）')
+    ap.add_argument('--fonts', default=None,
+                    help='参考字体包 zip；默认优先完整模具 fonts-ref.zip，缺失时用 fonts-ref-core.zip')
     ap.add_argument('--verify-only', action='store_true', help='只校验已有文件，不生成')
     args = ap.parse_args()
+    if args.fonts is None:
+        args.fonts = REF if os.path.exists(REF) else CORE_REF
 
     if not args.verify_only:
         if not os.path.exists(args.template):

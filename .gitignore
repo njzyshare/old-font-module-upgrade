@@ -8,7 +8,8 @@ __pycache__/
 # 本机专用（不入库）
 从这里开始.md
 assets/fonts-ref-full-*.zip
+assets/fonts-ref.zip
 *.bak
 
-# 注意：assets/fonts-ref.zip（3.6 MB / 9 个字体）是有意入库的。
-# 它被 build_fonts_xml.py 硬依赖，随仓库分发才能保证 clone 下来就能校验。
+# assets/fonts-ref.zip 是 220 MB 的完整参照模具，本地保留但不入库。
+# 入库的是 assets/fonts-ref-core.zip（3.6 MB / 9 字体），clone 后校验器自动降级到它。

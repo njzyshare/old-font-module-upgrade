@@ -38,12 +38,17 @@ agent_created: true
 | 资源 | 说明 |
 |---|---|
 | `assets/templates/` | MFGA 17.1.1 壳（fonts.xml 注释模板 / customize.sh / action.sh GMS屏蔽 / service.sh / uninstall.sh / lang / webroot / zygisk / bin 等） |
-| `assets/fonts-ref.zip` | 参考字体包（**9 个字体 / 3.6 MB**，见下）。A 用 `Roboto-Regular.ttf`；B 用 `en100~en900.ttf`；`RobotoFlex-Regular.ttf` / `SysSans-En-Regular.ttf` 供 `fonts.xml` 其余 family 对照 |
+| `assets/fonts-ref.zip` | **完整参照模具**：35 个字体 / 220 MB，壳里除中文字槽和 `en*.ttf` 之外的全部字体（Roboto、补字、Emoji、Unicode…）+ 6 个 `en*.ttf`。这是设计初衷该有的样子：能从旧字体模块拿的不放，其余全在 |\n| `assets/fonts-ref-core.zip` | 精简核心包：9 个字体 / 3.6 MB，只留 `build_fonts_xml.py` 真正读的名字与 `fvar`。**用于轻量 clone**；默认优先完整模具，完整模具缺失时自动降级到它。两者 A/B 校验均 PASS |
 | `scripts/extract_fonts.py` | 旧模块分析（真身检测：fvar 轴 / 字形数 / **cmap 拉丁命中** / 空壳 / 度量尺） |
 | `scripts/build_fonts_xml.py` | **按方案生成 fonts.xml + 硬性校验**（A/B 都走它，别手写） |
 | `samples/old-module/` | 旧模块样例（脱敏），含 fonts.xml / config.sh / module.prop 参考 |
 
-**参考包只被 `build_fonts_xml.py` 用到**，用途仅两件：①给出"可用文件清单"校验 `sans-serif` 引用的文件是否存在；②读 `fvar` 判断 axis 是否合法。所以**只需要这 9 个文件**，不必放 220 MB 全量包（旧全量包里有 18 个 1,993 B 的 `Roboto-*` 空壳，其中 `Roboto-Regular.ttf` 被换成真可变版后，全量包反而会让方案A 校验 FAIL）。
+**两个包同时存在，职责不同（2026-12-15 修正）：**
+- `fonts-ref.zip` = **完整模具**，这是设计初衷：从旧字体模块能拿到的（中文字槽、`en*.ttf`）不放，其余**全在**——Roboto、RobotoFlex、SysSans、补字、Emoji、Unicode 共 35 个。它同时充当「全套字体的参照样本」。
+- `fonts-ref-core.zip` = **轻量克隆用核心包**，只有校验器真正读的 9 个文件（名字清单 + `fvar`）。仓库里只跟踪它；完整模具体积 220 MB，留在本地和 `_备查/`，不进 git。
+- `build_fonts_xml.py` 默认**优先用完整模具**，缺失时自动降级到核心包；两者 A/B 校验都通过。也可以 `--fonts` 显式指定。
+
+> 🔴 别把本地的 220 MB 全量包和 **Release 上那个 112 MB 旧资产**混为一谈：本地这版 `Roboto-Regular.ttf` 是 2,339,068 B 的真可变字体，A 方案 PASS；Release 那个是 3,200 B 空壳，A 方案必挂。
 
 | 文件 | 大小 | 真身 |
 |---|---|---|
@@ -52,7 +57,9 @@ agent_created: true
 | `RobotoFlex-Regular.ttf` | 1,731,652 B | 真可变，13 个轴（`GRAD`/`opsz`/`slnt`/`wdth`/`wght`…） |
 | `SysSans-En-Regular.ttf` | 374,104 B | 拉丁 **0/62**（度量尺，**不能**当英文源） |
 
-> 🔴 **补字 / Emoji 字体不在参考包里，也不需要在那里**：`PlangothicP1/P2.ttf`、`BraillePatterns.ttf`、`TempSeal.ttf`、`NotoColorEmoji.ttf` / `-fallback` / `Flags`、`Unicode16/17/18-new.ttf`、`Unknown-symbol-supplementRegular.ttf`、`ArchaicCuneiformNumerals.ttf`、`SatisarSharada-Regular.ttf`、`Tibetan-Regular.ttf`、`ZUno-Number.ttf`、`Private-UseTest.ttf` —— 这些**全都随官方壳 zip 一起走**（壳里 `system/fonts/` 共 28 个字体，出包时原样保留，实测成品包 32 个字体 / 289 MB）。参考包只被 `build_fonts_xml.py` 读「文件名清单 + `fvar` 轴」，**从不往产物里拷字体**。缺字/缺 Emoji 的真因只会是「拿旧包当壳」，不是参考包少了字。
+> 🔴 **补字 / Emoji 的兜底来自官方壳，不依赖旧模块完整**：`PlangothicP1/P2.ttf`、`BraillePatterns.ttf`、`TempSeal.ttf`、`NotoColorEmoji.ttf` / `-fallback` / `Flags`、`Unicode16/17/18-new.ttf`、`Unknown-symbol-supplementRegular.ttf`、`ArchaicCuneiformNumerals.ttf`、`SatisarSharada-Regular.ttf`、`Tibetan-Regular.ttf`、`ZUno-Number.ttf`、`Private-UseTest.ttf` 共 25 个，都在官方 17.1.1 壳里（`system/fonts/` 29 个字体 / 272,277,820 B），出包时原样搬运；完整模具里也保留了一份作参照。**成品包实测 35 个条目 / 298,206,942 B。**
+>
+> **极端实测（2026-12-15）**：拿一个只有 `module.prop` + `system/fonts/400.ttf`（17.6 MB）的旧模块出包，成品 190.9 MB / 89 项——壳的 29 个字体**一个不少、逐字节一致**，只有 `200/300/400/700.ttf` 四槽按规则被旧包中文字体替换。⇒ **旧包再残缺，emoji 和补字也不会丢**；真会丢的唯一情形是「拿旧包当壳」。
 
 ## 🔴 先搞清一件事：三种字体，天差地别
 
@@ -229,15 +236,15 @@ if available and name not in available:   # ← 错
 | 参考包不存在 / 为空 | 🔴 静默跳过 → PASS | ❌ 直接 FAIL，提示用 `--fonts` 指向真实包 |
 | 有 `<axis>` 但读不到 `fvar` | 🔴 静默跳过 → PASS | ❌ FAIL（无法证明轴合法，拒绝放行） |
 
-> ⚠️ **推论：出包前先确认 `assets/fonts-ref.zip` 在。** 2026-12-14 起该包已精简到 **3.6 MB / 9 个字体**并**随仓库分发**（不再是 `.gitignore` 里的外部资产），clone 下来就自带；只有你手动删了它才会 FAIL，这是有意的。
-> 5 项负向回归全部实测拦截（删 400 / 引用不存在文件 / 静态加 axis / 不存在的轴 / 参考包丢失），正向 A/B 均 PASS。
-> 🔴 **2026-12-14 补充**：参考包必须用**含真可变 `Roboto-Regular.ttf`（2,339,068 B）** 的版本。旧全量包（112 MB，2026-05-28 上传）里该文件是 **3,200 B 空壳**（无 `fvar`、cmap 2 条、`name=MiSans`，与 `Roboto-Bold.ttf` 是同一个文件），方案A 会稳定报「静态字体却被加 axis」而 FAIL —— 已实测复现（`RC=1`）。不是校验器坏，是包旧了。
+> ⚠️ **推论：出包前先确认有一个参考包可用。** 完整模具 `fonts-ref.zip`（220 MB / 35 字体）优先，缺失时自动用 `fonts-ref-core.zip`（3.6 MB / 9 字体）；**两个都没有**才 FAIL。clone 场景只需核心包，本地完整模具保持在 `skill/assets/`。
+> 5 项负向回归全部实测拦截（删 400 / 引用不存在文件 / 静态加 axis / 不存在的轴 / 参考包丢失），正向 A/B × full/core 四种组合均 PASS。
+> 🔴 **唯一不能用的是 Release 上那个 112 MB 旧资产**：里面 `Roboto-Regular.ttf` 是 **3,200 B 空壳**（无 `fvar`、cmap 2 条、`name=MiSans`，与 `Roboto-Bold.ttf` 同一个文件），方案A 稳定报「静态字体却被加 axis」而 FAIL —— 已实测复现（`RC=1`）。本地 220 MB 模具和 3.6 MB 核心包里的 Roboto 都是 2,339,068 B 真可变，都能过。
 
 ## 出包检查清单（逐条打勾）
 
 | # | 检查项 | 怎么查 |
 |---|---|---|
-| 0 | 🔴 **`assets/fonts-ref.zip` 存在且 `Roboto-Regular.ttf` 为 2.3 MB** | `ls -la assets/fonts-ref.zip`；`unzip -l` 看 Roboto 大小。缺了校验器直接 FAIL（这是修过的漏洞，不是 bug） |
+| 0 | 🔴 **完整模具或核心包至少有一个，且 `Roboto-Regular.ttf` 为 2.3 MB** | `ls -la assets/fonts-ref*.zip`；`unzip -l` 看 Roboto 大小。两个都没有 → 校验器 FAIL（这是修过的漏洞，不是 bug） |
 | 1 | `build_fonts_xml.py` 返回 0 | `echo $?` → `0` |
 | 2 | `sans-serif` 有 400 normal | 脚本已查 |
 | 3 | `sans-serif` 引用的字体全在包内 | 脚本已查 |
