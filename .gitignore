@@ -1,9 +1,14 @@
-# Ignore large assets - fonts-ref.zip available as Release download
-assets/fonts-ref.zip
-
 # Python
 __pycache__/
 *.pyc
 
-# skill体检本地基线（不入库）
+# skill 体检本地基线（不入库）
 .skill_baseline.json
+
+# 本机专用（不入库）
+从这里开始.md
+assets/fonts-ref-full-*.zip
+*.bak
+
+# 注意：assets/fonts-ref.zip（3.6 MB / 9 个字体）是有意入库的。
+# 它被 build_fonts_xml.py 硬依赖，随仓库分发才能保证 clone 下来就能校验。

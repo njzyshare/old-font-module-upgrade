@@ -70,7 +70,7 @@ UNI_FAIL="Unicode screening failed"
 ##### service.sh #####
 NOTIFY_TITLE="MFGA"
 NOTIFY_TAG="Tag"
-NOTIFY_BODY="Thank you for using Advanced Global Font Module MFGA. Swipe to dismiss this notification. Powered by Yiyunlengyu."
+NOTIFY_BODY="Thank you for using NingjingZhiYu Global Font Module. Swipe to dismiss this notification. Based on YiYunLengYu's MFGA project."
 
 ##### recolor_glyph.sh #####
 RCG_USAGE="[✗] Usage: sh recolor_glyph.sh \"U+XXXX;#RRGGBB\""

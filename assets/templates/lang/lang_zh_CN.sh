@@ -70,7 +70,7 @@ UNI_FAIL="Unicode 区间屏蔽失败"
 ##### service.sh #####
 NOTIFY_TITLE="MFGA"
 NOTIFY_TAG="Tag"
-NOTIFY_BODY="感谢使用宁静之雨全局字体模块，滑动以删除本通知。基于咿云冷雨 MFGA 17.1.1 项目实现。"
+NOTIFY_BODY="感谢使用宁静之雨全局字体模块，滑动以删除本通知。基于咿云冷雨的MFGA项目实现。"
 
 ##### recolor_glyph.sh #####
 RCG_USAGE="[✗] 用法: sh recolor_glyph.sh \"U+XXXX;#RRGGBB\""

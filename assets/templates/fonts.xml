@@ -106,6 +106,19 @@
 
     <!-- Note that aliases must come after the fonts they reference. -->
     <alias name="sans-serif-semibold" to="sans-serif" weight="600" />
+    <!--
+      🔴 2026-12-08 注意事项（移植自 MFGA 17.0.1 官方包，原样保留）：
+      下面 5 个 alias 全部指向 sys-sans-en，但本 fonts.xml 里
+      【没有任何 <family name="sys-sans-en"> 定义】—— 这是一个悬空引用。
+      两种可能：
+        ① 靠本机 ROM 自带 sys-sans-en family（小米 HyperOS 可能内置，
+           对应 system/fonts/SysSans-En-Regular.ttf）
+        ② 是 MFGA 上游的 bug，这 5 行实际不生效
+      验证方法：装完后在 App 里调 sans-en-medium 看是否命中，或
+               adb shell cmd font 查 family 列表。
+      ⚠️ 不要因为在别处看到同名的 sys-sans-en 就以为这里有定义。
+      注意拼写：sans-en-nomal（不是 normal），上游原样如此，别"修正"。
+    -->
     <alias name="sans-en-thin" to="sys-sans-en" weight="100" />
     <alias name="sans-en-light" to="sys-sans-en" weight="300" />
     <alias name="sans-en-nomal" to="sys-sans-en" weight="400" />

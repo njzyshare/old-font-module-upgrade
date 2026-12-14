@@ -70,7 +70,7 @@ UNI_FAIL="Unicode 範囲ブロックに失敗しました"
 ##### service.sh #####
 NOTIFY_TITLE="MFGA"
 NOTIFY_TAG="Tag"
-NOTIFY_BODY="高度なグローバルフォントモジュール MFGA をご利用いただきありがとうございます。通知を削除するにはスワイプしてください。Powered by Yiyunlengyu."
+NOTIFY_BODY="NingjingZhiYuグローバルフォントモジュールをご利用いただきありがとうございます。通知を削除するにはスワイプしてください。YiYunLengYu氏のMFGAプロジェクトに基づいています。"
 
 ##### recolor_glyph.sh #####
 RCG_USAGE="[✗] 使い方: sh recolor_glyph.sh \"U+XXXX;#RRGGBB\""

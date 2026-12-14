@@ -70,7 +70,7 @@ UNI_FAIL="Фильтрация диапазонов Unicode завершилас
 ##### service.sh #####
 NOTIFY_TITLE="MFGA"
 NOTIFY_TAG="Tag"
-NOTIFY_BODY="Спасибо за использование модуля Расширенный глобальный модуль шрифтов MFGA. Смахните, чтобы закрыть уведомление. Powered by Yiyunlengyu."
+NOTIFY_BODY="Спасибо за использование глобального модуля шрифтов NingjingZhiYu. Смахните, чтобы закрыть уведомление. Основано на проекте MFGA YiYunLengYu."
 
 ##### recolor_glyph.sh #####
 RCG_USAGE="[✗] Использование: sh recolor_glyph.sh \"U+XXXX;#RRGGBB\""
