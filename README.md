@@ -32,12 +32,12 @@
    ```
 2. 下载 `fonts-ref.zip` 放到 `assets/fonts-ref.zip`
 3. 在 MCP 配置中添加指向该目录的 filesystem MCP server
-4. 参考 `SKILL.md` 的工作流程逐步操作
+4. 参考 `SKILL.md` §通用流程，逐步操作
 
 ### 纯手动使用
 
 1. 下载 `fonts-ref.zip` 放到 `assets/fonts-ref.zip`
-2. 参考 `SKILL.md` 的工作流程，手动运行各脚本
+2. 参考 `SKILL.md` §通用流程，手动运行各脚本
 
 ## 字体包下载
 

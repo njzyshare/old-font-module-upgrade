@@ -1,2 +1,9 @@
 # Ignore large assets - fonts-ref.zip available as Release download
 assets/fonts-ref.zip
+
+# Python
+__pycache__/
+*.pyc
+
+# skill体检本地基线（不入库）
+.skill_baseline.json
