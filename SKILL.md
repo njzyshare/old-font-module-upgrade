@@ -52,6 +52,8 @@ agent_created: true
 | `RobotoFlex-Regular.ttf` | 1,731,652 B | 真可变，13 个轴（`GRAD`/`opsz`/`slnt`/`wdth`/`wght`…） |
 | `SysSans-En-Regular.ttf` | 374,104 B | 拉丁 **0/62**（度量尺，**不能**当英文源） |
 
+> 🔴 **补字 / Emoji 字体不在参考包里，也不需要在那里**：`PlangothicP1/P2.ttf`、`BraillePatterns.ttf`、`TempSeal.ttf`、`NotoColorEmoji.ttf` / `-fallback` / `Flags`、`Unicode16/17/18-new.ttf`、`Unknown-symbol-supplementRegular.ttf`、`ArchaicCuneiformNumerals.ttf`、`SatisarSharada-Regular.ttf`、`Tibetan-Regular.ttf`、`ZUno-Number.ttf`、`Private-UseTest.ttf` —— 这些**全都随官方壳 zip 一起走**（壳里 `system/fonts/` 共 28 个字体，出包时原样保留，实测成品包 32 个字体 / 289 MB）。参考包只被 `build_fonts_xml.py` 读「文件名清单 + `fvar` 轴」，**从不往产物里拷字体**。缺字/缺 Emoji 的真因只会是「拿旧包当壳」，不是参考包少了字。
+
 ## 🔴 先搞清一件事：三种字体，天差地别
 
 **同一个文件名（如 `Roboto-Regular.ttf`）可以是完全不同的东西。构建前必须先验真身。**
